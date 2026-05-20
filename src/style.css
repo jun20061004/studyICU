@@ -1,0 +1,31 @@
+/* 引入 Tailwind v4 核心包 */
+@import "tailwindcss";
+
+/* 废土风 (Wasteland) 核心色彩字典 - v4 规范写法 */
+@theme {
+  --color-wasteland-void: #11100F;     /* 极暗的焦土黑 */
+  --color-wasteland-surface: #23211F;  /* 带有泥土感的深灰褐 */
+  --color-wasteland-ash: #C2BDB5;      /* 骨灰白，主标题和正文 */
+  --color-wasteland-dust: #757068;     /* 尘土灰，次要信息 */
+  --color-wasteland-toxic: #B4D633;    /* 辐射绿，正向反馈 */
+  --color-wasteland-rust: #C4512B;     /* 铁锈红，基础按钮 */
+  --color-wasteland-blood: #8B1A1A;    /* 凝血暗红，危险警报 */
+}
+
+/* 强制覆盖浏览器默认样式，奠定废土基调 */
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--color-wasteland-void);
+  color: var(--color-wasteland-ash);
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  overflow: hidden; /* 防止全屏大盘出现多余滚动条 */
+}
+
+/* 覆盖 Element Plus 的过度圆润感，采用废土极简直角 */
+:root {
+  --el-border-radius-base: 2px;
+  --el-border-radius-small: 0px;
+}
