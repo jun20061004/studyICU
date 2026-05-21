@@ -90,20 +90,13 @@ const progressPercentage = computed(() => {
   return Math.min((hitCount.value / requiredHits.value) * 100, 100)
 })
 
-/**
- * 临界值判定
- * 作用:当敲击进度超过80%时触发红温状态,在全局UI层面改变进度条颜色以提升压迫感
- */
+// 临界值判定
 const isCritical = computed(() => {
   console.log('progressPercentage.value', progressPercentage.value)
   return progressPercentage.value > 80
 })
 
-/**
- * 动态震颤样式生成
- * 作用:利用Vue的数据劫持,在每次敲击时实时计算X轴、Y轴的随机偏移量与倾斜角度。
- * 敲击次数越多(hitCount增大),震荡的随机倍率越高,在视觉上呈现出"屏幕即将被敲碎"的失控感。
- */
+// 动态震颤样式生成
 const shakeStyle = computed(() => {
   console.log('hitCount.value', hitCount.value)
   if (hitCount.value === 0) return {}
@@ -127,10 +120,7 @@ const shakeStyle = computed(() => {
   }
 })
 
-/**
- * 核心击打处理逻辑
- * 作用:捕获用户的物理输入。一旦达成requiredHits次数,立刻锁定状态,触发组件的粉碎重绘。
- */
+// 核心击打处理逻辑
 const handleHit = () => {
   if (isSmashed.value) return
   

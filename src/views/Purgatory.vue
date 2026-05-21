@@ -49,7 +49,7 @@ import KeyboardSmasher from '../components/KeyboardSmasher.vue'
 
 const router = useRouter()
 
-// 状态管理:记录当前是否激活了物理超度系统
+// 记录当前是否激活了物理超度系统
 const isSmasherActive=ref(false)
 
 
@@ -60,5 +60,12 @@ const navigateToDashboard = () => {
 //激活物理超度系统
 const activateSmasher = () => {
   isSmasherActive.value = true
+}
+
+//返回功能
+const deactivateSmasher = () => {
+  //将当前发疯组件的挂载状态重置为false以销毁组件
+  isSmasherActive.value = false
+  router.push('/dashboard')
 }
 </script>
